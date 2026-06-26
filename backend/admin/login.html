@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machado Burger | Acesso Administrativo</title>
+  <link rel="stylesheet" href="./admin.css" />
+  <style>
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--panel, #0f1320);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    .login-logo {
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      text-align: center;
+      opacity: .7;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .login-field {
+      margin-bottom: 16px;
+    }
+    .login-field label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      opacity: .85;
+    }
+    .login-field input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .login-error {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-bottom: 12px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-card">
+      <button class="btn btn-primary btn-block" type="button" id="btn-back" onclick="window.location.href='/'">
+        <i class="fa-solid fa-arrow-left"></i> Voltar
+      </button>
+      <h1 class="login-logo">MACHADO <span>BURGER</span></h1>
+      <p class="login-sub">Acesso administrativo</p>
+
+      <form id="login-form" autocomplete="off">
+        <div class="login-field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" class="input" type="email" required autofocus />
+        </div>
+        <div class="login-field">
+          <label for="password">Senha</label>
+          <input id="password" name="password" class="input" type="password" required />
+        </div>
+        <div class="login-error" id="login-error"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="btn-login">
+          <i class="fa-solid fa-lock"></i> Entrar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('login-error');
+    const btn = document.getElementById('btn-login');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.textContent = '';
+      btn.disabled = true;
+
+      // Capturando o e-mail em vez de username
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          // Enviando email no lugar de username
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          errorBox.textContent = data.error || 'E-mail ou senha inválidos.';
+          btn.disabled = false;
+          return;
+        }
+
+        window.location.href = './dashboard.html';
+      } catch (err) {
+        errorBox.textContent = 'Não foi possível conectar ao servidor.';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "1782167137293-8817647c1766c",
+    "createdAt": "2026-06-22T22:25:37.293Z",
+    "items": [
+      {
+        "name": "Machado Burger",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 20,
+    "channel": "whatsapp"
+  },
+  {
+    "id": "1782164501433-0bb096729ffc28",
+    "createdAt": "2026-06-22T21:41:41.433Z",
+    "items": [
+      {
+        "name": "Machado Egg",
+        "price": 28,
+        "qty": 1
+      }
+    ],
+    "total": 28,
+    "channel": "whatsapp"
+  },
+  {
+    "id": "1782162310682-3230dd8e55bae8",
+    "createdAt": "2026-06-22T21:05:10.682Z",
+    "items": [
+      {
+        "name": "Machado Salada",
+        "price": 26,
+        "qty": 1
+      }
+    ],
+    "total": 26,
+    "channel": "whatsapp"
+  },
+  {
+    "id": "1782162303695-00cfac998043d",
+    "createdAt": "2026-06-22T21:05:03.695Z",
+    "items": [
+      {
+        "name": "Machado Burger",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 20,
+    "channel": "whatsapp"
+  },
+  {
+    "id": "1782162176016-f5d5d6ec566e68",
+    "createdAt": "2026-06-22T21:02:56.016Z",
+    "items": [
+      {
+        "name": "Machado Burger",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 20,
+    "channel": "whatsapp"
+  }
+]

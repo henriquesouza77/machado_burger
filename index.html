@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machado Burger | Hambúrguer artesanal no WhatsApp</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="image" href="assets/img/cardapio/machado-burger.jpg">
+    
+    <link rel="stylesheet" href="style.css?v=checkout-premium-20260625">
+</head>
+<body>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <h2 class="loader-logo">MACHADO <span class="text-primary">BURGER</span></h2>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <header class="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo" id="brand-logo" aria-label="Machado Burger Home">MACHADO <span>BURGER</span></a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#menu-section" class="nav-link">Cardápio</a>
+                <a href="#contact" class="nav-link">Atendimento</a>
+            </nav>
+
+            <div class="nav-smart-status" aria-label="Status de atendimento">
+                <span></span>
+                Aberto para pedidos
+            </div>
+
+            <div class="nav-actions">
+                <button id="asmr-toggle" class="btn-icon" title="Ativar Som ASMR" aria-label="Ativar Som ASMR">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+                <a href="#menu-section" class="btn btn-primary btn-sm">Pedir agora</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-bg-parallax"></div>
+        <div class="section-container hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">Artesanal, rápido e direto</span>
+                <h1 class="hero-title">Hambúrguer artesanal feito do jeito certo.</h1>
+                <p class="hero-subtitle">Monte seu pedido em segundos e receba a confirmação diretamente pelo WhatsApp.</p>
+                <div class="hero-buttons">
+                    <a href="#menu-section" class="btn btn-primary btn-lg play-asmr-btn" data-sound="grill">Peça agora</a>
+                    <a href="#menu-section" class="btn btn-secondary btn-lg">
+                        Ver cardápio
+                    </a>
+                </div>
+                <div class="hero-proof-row" aria-label="Diferenciais Machado Burger">
+                    <div>
+                        <strong> 4.9</strong>
+                        <span>de avaliação</span>
+                    </div>
+                    <div>
+                        <strong> +500</strong>
+                        <span>pedidos entregues</span>
+                    </div>
+                    <div>
+                        <strong> Premium</strong>
+                        <span>hambúrguer artesanal</span>
+                    </div>
+                    <div>
+                        <strong> Rápido</strong>
+                        <span>confirmação via WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-smart-panel" aria-label="Como pedir na Machado Burger">
+                <div class="hero-panel-header">
+                    <span>Machado Express</span>
+                    <strong>Pedido pronto em 3 passos</strong>
+                </div>
+                <div class="hero-step-list">
+                    <div>
+                        <span>01</span>
+                        <strong>Escolha o lanche</strong>
+                        <p>Cardápio objetivo com preço atualizado.</p>
+                    </div>
+                    <div>
+                        <span>02</span>
+                        <strong>Envie no WhatsApp</strong>
+                        <p>A mensagem sai pronta com o item selecionado.</p>
+                    </div>
+                    <div>
+                        <span>03</span>
+                        <strong>Confirme e receba</strong>
+                        <p>Atendimento direto para entrega ou retirada.</p>
+                    </div>
+                </div>
+                <div class="hero-panel-footer">
+                    <span>Preço a partir de</span>
+                    <strong>R$ 20,00</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu-section" class="menu-section scroll-reveal">
+        <div class="section-container">
+            <div class="section-header-center menu-header">
+                <span class="section-subtitle">Escolha e peça pelo WhatsApp</span>
+                <h2>Cardápio Machado Burger</h2>
+                <p class="section-lead">Cada botão já abre uma conversa com o lanche escolhido. Simples, rápido e pronto para confirmar.</p>
+                
+                <div class="menu-controls" hidden>
+                    <div class="search-box-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="menu-search" placeholder="Busque por ingrediente ou nome do lanche">
+                    </div>
+                    
+                    <div class="diet-filters">
+                        <button class="diet-btn active" data-diet="all">Todos</button>
+                        <button class="diet-btn" data-diet="vegan"><i class="fa-solid fa-seedling"></i> Vegano</button>
+                        <button class="diet-btn" data-diet="vegetarian">Vegetariano</button>
+                        <button class="diet-btn" data-diet="gluten-free">Sem Glúten</button>
+                        <button class="diet-btn" data-diet="low-carb">Low Carb</button>
+                    </div>
+                </div>
+
+                <div class="category-tabs" hidden>
+                    <button class="tab-btn active" data-category="all">Tudo</button>
+                    <button class="tab-btn" data-category="burgers">Hambúrgueres</button>
+                    <button class="tab-btn" data-category="smash">Smash</button>
+                    <button class="tab-btn" data-category="combos">Combos</button>
+                    <button class="tab-btn" data-category="sides">Porções</button>
+                    <button class="tab-btn" data-category="desserts">Sobremesas</button>
+                </div>
+            </div>
+
+            <div id="menu-grid" class="menu-grid"></div>
+        </div>
+    </section>
+
+    <section id="ranking" class="premium-experience-section ranking-section scroll-reveal">
+        <div class="section-container">
+            <div class="section-header-center">
+                <span class="section-subtitle">Mais Pedidos da Semana</span>
+                <h2>Ranking Machado Burger</h2>
+            </div>
+            <div id="ranking-grid" class="ranking-grid"></div>
+        </div>
+    </section>
+
+    <section id="quick-order" class="premium-experience-section quick-order-section scroll-reveal">
+        <div class="section-container smart-grid">
+            <div>
+                <span class="section-subtitle">Pedido em um clique</span>
+                <h2>Repetir último pedido</h2>
+                <p class="section-lead align-left">Quando você pedir pelo site, salvamos localmente os itens para facilitar sua próxima compra.</p>
+            </div>
+            <div id="last-order-card" class="last-order-card"></div>
+        </div>
+    </section>
+
+    <section id="digital-menu" class="premium-experience-section qr-section scroll-reveal">
+        <div class="section-container smart-grid">
+            <div class="qr-copy-block">
+                <span class="section-subtitle">CARDAPIO DIGITAL</span>
+                <h2>Escaneie e veja o cardápio online</h2>
+                <p class="section-lead align-left">Abra o cardapio oficial da Machado Burger direto no celular, escolha seu lanche e envie o pedido pelo WhatsApp sem procurar links.</p>
+                <div class="qr-actions">
+                    <button id="btn-download-qr" class="btn btn-primary" type="button"><i class="fa-solid fa-download"></i> Baixar QR Code</button>
+                    <button id="btn-share-qr" class="btn btn-secondary" type="button"><i class="fa-solid fa-share-nodes"></i> Compartilhar Cardapio</button>
+                </div>
+            </div>
+            <div class="qr-card">
+                <div class="qr-brand-mark">MACHADO <span>BURGER</span></div>
+                <canvas id="qr-canvas" class="qr-logic-canvas" width="256" height="256" aria-label="QR Code do cardapio Machado Burger"></canvas>
+                <img class="qr-official-image" src="assets/img/Untitled.png" alt="QR Code oficial do cardapio Machado Burger" loading="lazy">
+                <span>Escaneie para abrir o cardapio</span>
+                <small id="qr-target-label">Cardapio oficial Machado Burger</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews-section scroll-reveal" hidden aria-hidden="true">
+        <div class="section-container">
+            <div class="section-header-center">
+                <span class="section-subtitle">Quem prova, volta</span>
+                <h2>Avaliações dos clientes</h2>
+                <p class="section-lead">Entre rapidamente para registrar sua experiência e receber ofertas exclusivas da Machado Burger.</p>
+            </div>
+            <div class="review-lead-panel">
+                <div>
+                    <span class="review-panel-kicker">Google Reviews style</span>
+                    <h3>Sua opiniao ajuda a melhorar cada pedido</h3>
+                    <p>Conte como foi sua experiencia em um fluxo simples, com estrelas, comentario e foto opcional do seu pedido.</p>
+                </div>
+                <button id="btn-open-review-login" class="btn btn-primary btn-lg" type="button">Deixar minha avaliação</button>
+            </div>
+            <div id="reviews-summary" class="reviews-summary" aria-live="polite"></div>
+            <div id="reviews-filter-bar" class="reviews-filter-bar" aria-label="Filtros de avaliacao"></div>
+            <div class="reviews-layout-grid" id="reviews-container"></div>
+            <div id="reviews-pagination" class="reviews-pagination"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section scroll-reveal">
+        <div class="section-container grid-2">
+            <div class="contact-meta-details">
+                <span class="section-subtitle">Atendimento</span>
+                <h2>Pedido direto, resposta rápida</h2>
+                <p>Rua cabo quido bone 460 - Jardim Juliana</p>
+                <p>WhatsApp: +55 11 91510-1038</p>
+                <a href="https://wa.me/5511915101038?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20na%20Machado%20Burger." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                    <i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp
+                </a>
+            </div>
+            <div class="contact-map-wrapper">
+                <div class="iframe-container-mask">
+                    <div class="mock-premium-map-placeholder">
+                        <i class="fa-solid fa-map-location-dot text-primary"></i>
+                        <span>Retirada e delivery sob consulta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="section-container footer-top-grid">
+            <div class="footer-brand-info">
+                <h3>MACHADO <span>BURGER</span></h3>
+                <p>&copy; 2026 Machado Burger. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="btn-back-to-top" title="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div id="upsell-panel" class="upsell-panel hidden" aria-live="polite"></div>
+
+    <button id="assistant-toggle" class="assistant-toggle" type="button" aria-label="Abrir Assistente Machado">
+        <i class="fa-solid fa-message"></i>
+    </button>
+
+    <aside id="assistant-widget" class="assistant-widget hidden" aria-label="Assistente virtual Machado">
+        <div class="assistant-header">
+            <div>
+                <span>Assistente Machado</span>
+                <strong>Online agora</strong>
+            </div>
+            <button id="assistant-close" class="btn-icon" type="button" aria-label="Fechar assistente">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="assistant-messages" class="assistant-messages"></div>
+        <div id="assistant-questions" class="assistant-questions"></div>
+    </aside>
+
+    <div id="lightbox-overlay" class="lightbox-overlay hidden" aria-hidden="true">
+        <button class="lightbox-close">&times;</button>
+        <img class="lightbox-img-content" id="lightbox-target-img" src="" alt="Zoom" loading="lazy">
+    </div>
+
+    <div id="checkout-modal" class="review-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+        <div class="review-modal-backdrop" data-close-checkout-modal></div>
+        <div class="review-modal-card">
+            <button class="review-modal-close" type="button" aria-label="Fechar pedido" data-close-checkout-modal>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <form id="checkout-form" class="review-modal-form">
+                <div class="review-modal-step" data-step="form">
+                    <div class="checkout-premium-header">
+                        <div class="checkout-header-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                        <div>
+                            <span class="section-subtitle">Finalização do Pedido</span>
+                            <h3 id="checkout-modal-title">Confira seus dados para concluir</h3>
+                        </div>
+                    </div>
+
+                    <section class="checkout-block checkout-order-block" aria-label="Resumo do pedido">
+                        <div class="checkout-block-title">
+                            <i class="fa-solid fa-receipt"></i>
+                            <span>Resumo do Pedido</span>
+                        </div>
+                        <div id="checkout-summary" class="checkout-summary"></div>
+                    </section>
+
+                    <section class="checkout-block" aria-label="Dados do cliente">
+                        <div class="checkout-block-title">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Dados do Cliente</span>
+                        </div>
+                        <div class="checkout-form-grid checkout-client-grid">
+                        <div class="form-control-box">
+                            <label for="checkout-name"><i class="fa-regular fa-user"></i> Nome completo</label>
+                            <input type="text" id="checkout-name" required placeholder="Seu nome">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="checkout-phone"><i class="fa-solid fa-mobile-screen-button"></i> Telefone</label>
+                            <input type="tel" id="checkout-phone" required placeholder="(11) 99999-9999">
+                        </div>
+                        <div class="form-control-box checkout-col-full">
+                            <label for="checkout-email"><i class="fa-regular fa-envelope"></i> E-mail</label>
+                            <input type="email" id="checkout-email" required placeholder="voce@email.com">
+                        </div>
+                    </div>
+                    </section>
+
+                    <section class="checkout-block" aria-label="Entrega e pagamento">
+                        <div class="checkout-block-title">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Entrega e Pagamento</span>
+                        </div>
+                        <div class="checkout-form-grid checkout-address-grid">
+                        <div class="form-control-box checkout-col-full">
+                            <label for="checkout-street"><i class="fa-solid fa-location-dot"></i> Rua</label>
+                            <input type="text" id="checkout-street" required placeholder="Rua das Flores">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="checkout-number"><i class="fa-solid fa-hashtag"></i> Número</label>
+                            <input type="text" id="checkout-number" required placeholder="123">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="checkout-neighborhood"><i class="fa-regular fa-map"></i> Bairro</label>
+                            <input type="text" id="checkout-neighborhood" required placeholder="Centro">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="checkout-complement"><i class="fa-regular fa-note-sticky"></i> Complemento (opcional)</label>
+                            <input type="text" id="checkout-complement" placeholder="Apto, bloco, referência...">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="checkout-city"><i class="fa-solid fa-city"></i> Cidade</label>
+                            <input type="text" id="checkout-city" required placeholder="São Paulo">
+                        </div>
+                    </div>
+
+                        <div class="form-control-box checkout-payment-box">
+                        <label><i class="fa-regular fa-credit-card"></i> Pagamento</label>
+                        <div class="diet-filters checkout-payment-options" id="checkout-payment-options">
+                            <button type="button" class="diet-btn checkout-payment-card" data-payment="PIX"><i class="fa-brands fa-pix"></i><span>PIX</span></button>
+                            <button type="button" class="diet-btn checkout-payment-card" data-payment="DEBIT"><i class="fa-regular fa-credit-card"></i><span>Débito</span></button>
+                            <button type="button" class="diet-btn checkout-payment-card" data-payment="CREDIT"><i class="fa-solid fa-credit-card"></i><span>Crédito</span></button>
+                            <button type="button" class="diet-btn checkout-payment-card" data-payment="CASH"><i class="fa-solid fa-money-bill-wave"></i><span>Dinheiro</span></button>
+                        </div>
+                        <input type="hidden" id="checkout-payment-method" value="">
+                    </div>
+
+                    <div class="form-control-box hidden" id="checkout-change-wrap">
+                        <label for="checkout-change-amount"><i class="fa-solid fa-coins"></i> Troco para quanto?</label>
+                        <input type="number" id="checkout-change-amount" min="0" step="0.01" placeholder="R$ 50,00">
+                    </div>
+                    </section>
+
+                    <div id="checkout-error" class="checkout-error"></div>
+
+                    <button class="btn btn-primary btn-lg btn-block" type="submit" id="checkout-submit-btn">
+                        Confirmar e gerar código
+                    </button>
+                </div>
+
+                <div class="review-modal-step hidden" data-step="code">
+                    <div class="review-thanks-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3>Pedido registrado!</h3>
+                    <p>Envie a mensagem abaixo pelo WhatsApp. Seu código de confirmação é:</p>
+                    <div class="checkout-code" id="checkout-code-display"></div>
+                    <button class="btn btn-primary btn-lg btn-block" type="button" id="checkout-open-whatsapp-btn">
+                        <i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp e enviar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="review-modal" class="review-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+        <div class="review-modal-backdrop" data-close-review-modal></div>
+        <div class="review-modal-card">
+            <button class="review-modal-close" type="button" aria-label="Fechar avaliacao" data-close-review-modal>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <form id="review-submit-form" class="review-modal-form">
+                <div class="review-modal-step" data-step="form">
+                    <span class="section-subtitle">Sua experiencia</span>
+                    <h3 id="review-modal-title">Deixe sua avaliacao</h3>
+                    <div class="review-form-grid">
+                        <div class="form-control-box">
+                            <label for="review-name">Nome</label>
+                            <input type="text" id="review-name" required placeholder="Seu nome">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="review-email">E-mail</label>
+                            <input type="email" id="review-email" required placeholder="voce@email.com">
+                        </div>
+                        <div class="form-control-box">
+                            <label for="review-phone">Telefone</label>
+                            <input type="tel" id="review-phone" required placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+                    <div class="review-rating-control" aria-label="Nota de 1 a 5 estrelas">
+                        <input type="hidden" id="review-score" value="5">
+                        <span>Avaliacao</span>
+                        <div id="review-star-input" class="review-star-input"></div>
+                    </div>
+                    <div class="form-control-box">
+                        <label for="review-comment">Comentario</label>
+                        <textarea id="review-comment" required maxlength="420" rows="5" placeholder="Conte como foi seu pedido"></textarea>
+                        <small id="review-char-counter">0/420 caracteres</small>
+                    </div>
+                    <div class="review-upload-box">
+                        <input id="review-photo" type="file" accept="image/*" hidden>
+                        <button id="btn-review-photo" class="btn btn-secondary" type="button"><i class="fa-solid fa-camera"></i> Adicionar Foto</button>
+                        <div id="review-photo-preview" class="review-photo-preview hidden"></div>
+                    </div>
+                    <div id="review-submit-summary" class="review-submit-summary hidden"></div>
+                    <button class="btn btn-primary btn-lg btn-block" type="submit">Enviar avaliacao</button>
+                </div>
+                <div class="review-modal-step review-thanks hidden" data-step="thanks">
+                    <div class="review-thanks-icon"><i class="fa-solid fa-check"></i></div>
+                    <h3>Obrigado pela sua avaliacao!</h3>
+                    <p>Sua opiniao foi recebida e ajuda a Machado Burger a servir melhor.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Acesso administrativo oculto: 5 cliques no logo em até 2s redirecionam para o login admin.
+        // Não aparece para clientes comuns, não usa atalho de teclado e funciona em qualquer dispositivo (toque ou mouse).
+        (function () {
+            var logo = document.getElementById('brand-logo');
+            if (!logo) return;
+
+            var clickCount = 0;
+            var resetTimer = null;
+            var CLICKS_NEEDED = 3;
+            var WINDOW_MS = 2000;
+
+            logo.addEventListener('click', function (event) {
+                event.preventDefault();
+                clickCount += 1;
+
+                if (resetTimer) clearTimeout(resetTimer);
+                resetTimer = setTimeout(function () {
+                    clickCount = 0;
+                }, WINDOW_MS);
+
+                if (clickCount >= CLICKS_NEEDED) {
+                    clickCount = 0;
+                    clearTimeout(resetTimer);
+                    window.location.href = '/backend/admin/login.html';
+                }
+            });
+        })();
+    </script>
+
+    <script src="script.js?v=checkout-premium-20260625"></script>
+</body>
+</html>

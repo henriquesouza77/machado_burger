@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Machado Burger | Pedidos</title>
+  <link rel="stylesheet" href="./admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <h1 class="admin-title">Machado Burger - Painel</h1>
+        <p class="admin-subtitle">Pedidos e status</p>
+      </div>
+      <div class="admin-header-actions">
+        <button class="btn btn-secondary" id="btn-report" type="button">
+          <i class="fa-solid fa-chart-line"></i> Finalizar Expediente
+        </button>
+        <button class="btn btn-danger" id="btn-logout" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-section">
+        <div class="section-head">
+          <h2>Lista de pedidos</h2>
+          <div class="section-actions">
+            <input id="whatsapp-code-input" class="input" placeholder="Confirmar por código (ex: A1B2C3)" />
+            <button class="btn btn-primary" id="btn-confirm-whatsapp" type="button">Confirmar Recebido</button>
+          </div>
+        </div>
+
+        <div class="orders-grid" id="orders-body"></div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-head">
+          <h2>Relatório do dia</h2>
+        </div>
+        <div class="report-hint">
+          Clique em <strong>Finalizar Expediente</strong> para abrir o relatório e métricas do dia.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Confirmação de Fechamento -->
+  <div id="confirm-close-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-head">
+        <div>
+          <h3 style="color: var(--primary);">Fechar Expediente?</h3>
+          <p style="font-size: 14px; margin-top: 4px;">Confirme para gerar o relatório e limpar os pedidos.</p>
+        </div>
+        <button class="btn-icon" id="btn-close-confirm" type="button" aria-label="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-main); line-height: 1.6;">
+          Ao finalizar, o sistema irá:
+          <ul style="margin-top: 10px; margin-left: 20px; color: var(--muted);">
+            <li>Gerar o resumo de vendas do dia.</li>
+            <li>Salvar os dados permanentemente no banco.</li>
+            <li style="color: var(--primary); font-weight: bold;">Remover todos os pedidos da tela atual.</li>
+          </ul>
+        </p>
+      </div>
+      <div class="modal-foot" style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" style="flex: 1;" id="btn-cancel-close" type="button">Cancelar</button>
+        <button class="btn btn-primary" style="flex: 1;" id="btn-confirm-close-action" type="button">Sim, Finalizar</button>
+      </div>
+    </div>
+  </div>
+  
+  <div id="report-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Relatório do Expediente</h3>
+          <p id="report-subtitle">Hoje</p>
+        </div>
+        <button class="btn-icon" id="btn-close-report" type="button" aria-label="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="metrics-grid" id="report-metrics"></div>
+
+        <div class="products-block">
+          <h4>Produtos mais vendidos</h4>
+          <ul id="report-products" class="list"></ul>
+        </div>
+
+        <div class="suggestions-block">
+          <h4>Sugestões de métricas úteis</h4>
+          <ul class="list">
+            <li>Pedidos por bairro/cidade (melhorar estratégia de atendimento)</li>
+            <li>Tempo médio entre “Recebido” e “Finalizado”</li>
+            <li>% de cancelamentos por forma de pagamento</li>
+            <li>Ranking por horário (confirmar escala e volume por turno)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-primary" type="button" id="btn-close-report-2">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="order-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-order-title" style="color: var(--primary); font-size: 28px;">Pedido #---</h3>
+          <p id="modal-order-status" style="font-size: 14px; font-weight: bold; margin-top: 4px;">Status</p>
+        </div>
+        <button class="btn-icon" id="btn-close-order" type="button" aria-label="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-order-body"></div>
+
+      <div class="modal-foot" id="modal-order-foot" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+    </div>
+  </div>
+
+  <script src="./admin.js?v=6.0"></script>
+</body>
+</html>
