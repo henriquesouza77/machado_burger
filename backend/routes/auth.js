@@ -11,7 +11,9 @@ module.exports = function createAuthRouter(db, requireAdminAuth) {
       const password = String(req.body?.password || "");
       
       // Atualizamos a mensagem de erro
-      if (!email || !password) return res.status(400).json({ error: "E-mail e senha são obrigatórios." });
+      if (!email || !password) {
+        return res.status(400).json({ error: "E-mail e senha são obrigatórios." });
+      }
 
       // 2. Mudamos a query do banco para buscar pelo 'email'
       const { rows } = await db.query(

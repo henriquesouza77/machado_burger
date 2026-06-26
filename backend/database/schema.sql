@@ -1,114 +1,100 @@
--- Machado Burger - PostgreSQL schema
--- Executar via: psql -f backend/database/schema.sql
+-- =========================================================
+-- MACHADO BURGER DATABASE
+-- PostgreSQL / Supabase
+-- =========================================================
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- Admin (acesso ao painel)
+-- =========================================================
+-- ADMINS
+-- =========================================================
+
 CREATE TABLE IF NOT EXISTS admins (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  username TEXT UNIQUE NOT NULL,
-  password_hash TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Produtos (snapshot para relatórios)
--- Se quiser que sempre use o preço/nome do cardápio da época do pedido,
--- usamos snapshot nos itens, então esta tabela é opcional.
-CREATE TABLE IF NOT EXISTS products (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug TEXT UNIQUE,
-  name TEXT NOT NULL,
-  price NUMERIC(12,2) NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+-- =========================================================
+-- PEDIDOS
+-- =========================================================
+
+CREATE TABLE IF NOT EXISTS pedidos (
+    id BIGSERIAL PRIMARY KEY,
+
+    cliente_nome TEXT NOT NULL,
+    cliente_telefone TEXT NOT NULL,
+    endereco TEXT NOT NULL,
+
+    total NUMERIC(10,2) NOT NULL,
+
+    status TEXT NOT NULL DEFAULT 'recebido'
+        CHECK (
+            status IN (
+                'recebido',
+                'em_preparo',
+                'na_rota',
+                'finalizado'
+            )
+        ),
+
+    criado_em TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Pedidos
-CREATE TABLE IF NOT EXISTS orders (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  order_number BIGINT GENERATED ALWAYS AS IDENTITY UNIQUE,
+-- =========================================================
+-- ITENS DOS PEDIDOS
+-- =========================================================
 
-  -- Dados do cliente (ETAPA 1)
-  customer_name TEXT NOT NULL,
-  customer_phone TEXT NOT NULL,
-  customer_email TEXT NOT NULL,
+CREATE TABLE IF NOT EXISTS pedido_itens (
 
-  -- Endereço (ETAPA 2)
-  address_street TEXT NOT NULL,
-  address_number TEXT NOT NULL,
-  address_neighborhood TEXT NOT NULL,
-  address_complement TEXT,
-  address_city TEXT NOT NULL,
+    id BIGSERIAL PRIMARY KEY,
 
-  -- Pagamento (ETAPA 3)
-  payment_method TEXT NOT NULL CHECK (payment_method IN ('PIX','DEBIT','CREDIT','CASH')),
-  change_amount NUMERIC(12,2), -- quando pagamento = DINHEIRO
+    pedido_id BIGINT NOT NULL
+        REFERENCES pedidos(id)
+        ON DELETE CASCADE,
 
-  -- Itens e valores (snapshot)
-  items_total NUMERIC(12,2) NOT NULL DEFAULT 0,
-  total_amount NUMERIC(12,2) NOT NULL DEFAULT 0,
+    nome_produto TEXT NOT NULL,
 
-  -- Controle WhatsApp (sem webhooks)
-  whatsapp_code TEXT UNIQUE NOT NULL,
-  whatsapp_status TEXT NOT NULL DEFAULT 'PENDING' CHECK (whatsapp_status IN ('PENDING','CONFIRMED')),
+    preco NUMERIC(10,2) NOT NULL,
 
-  -- Status do pedido (painel)
-  status TEXT NOT NULL DEFAULT 'RECEBIDO' CHECK (status IN ('RECEBIDO','EM_PREPARO','NA_ROTA','FINALIZADO')),
-
-  -- Auditoria
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-
-  -- Cancelamento futuro
-  cancelled_at TIMESTAMPTZ
+    quantidade INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS order_items (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+-- =========================================================
+-- RELATÓRIOS
+-- =========================================================
 
-  product_name TEXT NOT NULL,
-  unit_price NUMERIC(12,2) NOT NULL,
-  qty INTEGER NOT NULL CHECK (qty > 0),
-  line_total NUMERIC(12,2) NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS order_status_history (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-  status TEXT NOT NULL CHECK (status IN ('RECEBIDO','EM_PREPARO','NA_ROTA','FINALIZADO')),
-  changed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  changed_by TEXT
-);
-
--- Tabela para armazenar os relatórios de fechamento de expediente
 CREATE TABLE IF NOT EXISTS daily_reports (
-    id SERIAL PRIMARY KEY,
+
+    id BIGSERIAL PRIMARY KEY,
+
     report_date DATE DEFAULT CURRENT_DATE,
+
     total_orders INTEGER NOT NULL,
-    total_revenue DECIMAL(10,2) NOT NULL,
-    average_ticket DECIMAL(10,2) NOT NULL,
+
+    total_revenue NUMERIC(10,2) NOT NULL,
+
+    average_ticket NUMERIC(10,2) NOT NULL,
+
     finished_orders INTEGER NOT NULL,
-    canceled_orders INTEGER NOT NULL,
-    top_products JSONB, -- Armazena a lista de produtos mais vendidos
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+    canceled_orders INTEGER NOT NULL DEFAULT 0,
+
+    top_products JSONB,
+
+    created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Índices para performance
-CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders(created_at);
-CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
-CREATE INDEX IF NOT EXISTS idx_orders_whatsapp_code ON orders(whatsapp_code);
-CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items(order_id);
+-- =========================================================
+-- ÍNDICES
+-- =========================================================
 
--- Trigger para updated_at
-CREATE OR REPLACE FUNCTION set_updated_at()
-RETURNS TRIGGER AS $$
-BEGIN
-  NEW.updated_at = now();
-  RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
+CREATE INDEX IF NOT EXISTS idx_pedidos_status
+ON pedidos(status);
 
-DROP TRIGGER IF EXISTS trg_orders_updated_at ON orders;
-CREATE TRIGGER trg_orders_updated_at
-BEFORE UPDATE ON orders
-FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+CREATE INDEX IF NOT EXISTS idx_pedidos_data
+ON pedidos(criado_em);
+
+CREATE INDEX IF NOT EXISTS idx_itens_pedido
+ON pedido_itens(pedido_id);
